@@ -14,6 +14,7 @@ import { ProductCard, ProductCardSkeleton } from "./ProductCard";
 import { SwatchDot } from "./bits";
 import { AskButton } from "@/components/assistant/AskButton";
 import { PageContext } from "@/components/assistant/PageContext";
+import { BRAND } from "@/lib/brand";
 
 const SORTS: { key: SortKey; label: string }[] = [
   { key: "bestsellers", label: "Bestsellers" },
@@ -192,7 +193,7 @@ export function ShopView({ mode = "shop" }: { mode?: "shop" | "search" }) {
               <p className="mt-2 text-mute">Try removing a filter, or ask the gear guide to find the closest match.</p>
               <div className="mt-6 flex flex-wrap justify-center gap-3">
                 <button type="button" onClick={clearAll} className="btn-pill-outline">Clear filters</button>
-                <AskButton className="btn-pill" prompt={f.q ? `Find something like "${f.q}"` : "Help me find riding gear"}>Ask RE</AskButton>
+                <AskButton className="btn-pill" prompt={f.q ? `Find something like "${f.q}"` : "Help me find riding gear"}>{BRAND.assistantName}</AskButton>
               </div>
             </div>
           )}

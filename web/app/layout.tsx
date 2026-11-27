@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Barlow_Condensed, Bebas_Neue, Libre_Caslon_Text, Montserrat } from "next/font/google";
 import "./globals.css";
+import { BRAND } from "@/lib/brand";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { StoreHydrator } from "@/components/StoreHydrator";
@@ -12,8 +13,8 @@ const bebas = Bebas_Neue({ variable: "--font-bebas", subsets: ["latin"], weight:
 const caslon = Libre_Caslon_Text({ variable: "--font-caslon", subsets: ["latin"], weight: ["400", "700"] });
 
 export const metadata: Metadata = {
-  title: { default: "RE Gear Store (demo)", template: "%s | RE Gear Store (demo)" },
-  description: "Concept store for riding gear, apparel and accessories with an AI gear guide. Demo only - fictional products and prices.",
+  title: { default: BRAND.siteTitle, template: `%s | ${BRAND.siteTitle}` },
+  description: BRAND.description,
   robots: { index: false, follow: false },
 };
 

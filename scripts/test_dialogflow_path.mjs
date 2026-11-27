@@ -86,7 +86,7 @@ r = await ask("please fail now");
 check("agent outage falls back to mock, no raw error", r.done?.source === "mock-fallback" && !r.error);
 
 // The dev-only tools route must be hidden in production builds (skip with SKIP_PROD_ONLY=1 when testing `npm run dev`).
-const pages = [["/", 200], ["/product/RE-JKT-001", 200], ["/shop?cat=helmets", 200], ["/brand/re-logo.avif", 200]];
+const pages = [["/", 200], ["/product/RE-JKT-001", 200], ["/shop?cat=helmets", 200], ["/wishlist", 200]];
 if (process.env.SKIP_PROD_ONLY !== "1") pages.push(["/api/dev/tools", 404]);
 for (const [path, want] of pages) {
   const res = await fetch(BASE + path, { method: path.startsWith("/api") ? "POST" : "GET", body: path.startsWith("/api") ? "{}" : undefined });

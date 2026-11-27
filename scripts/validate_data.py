@@ -117,8 +117,10 @@ def main() -> int:
             if b not in bike_ids:
                 err(f"{pid}: unknown bike {b!r}")
         for img in p.get("images", []):
+            if img.startswith("https://images.unsplash.com/photo-"):
+                continue  # free-licence photo (data/photos.json)
             if not img.startswith("/"):
-                err(f"{pid}: image path must start with '/': {img}")
+                err(f"{pid}: image must be a local path or an images.unsplash.com URL: {img}")
             elif not (PUBLIC / img.lstrip("/")).exists():
                 err(f"{pid}: image file missing web/public{img} (run scripts/make_placeholders.py)")
         if "royal enfield" in p.get("name", "").lower():

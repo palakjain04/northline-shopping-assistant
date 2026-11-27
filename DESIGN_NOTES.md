@@ -1,5 +1,7 @@
 # DESIGN NOTES
 
+> **This repo (Northline variant) overrides the palette and logo below:** accent blue `#1F5FD6` replaces every red (incl. sale badges), light blue `#7FB2FF` replaces gold on dark backgrounds, navy `#1A2B4A` for the active mega-menu row, `#EAF1FD` for user chat bubbles; black and white unchanged. Logo = original "NORTHLINE" text wordmark with a mountain-line mark (`Logo` / `BrandMark` in web/components/shop/bits.tsx). Assistant = "Ask Northline". Photos = Unsplash (data/photos.json). Everything else (layout, type, components, assistant patterns) is as described below.
+
 Source: the 19 screenshots in /reference (11 Royal Enfield, 5 Macy's) as of 2026-11-23. Hex values are read by eye from screenshots and will be tuned in Phase 1. We recreate the look with original code, placeholder images and the client-approved logo only. No RE prices, offer codes, product names or photos from the screenshots are reused.
 
 Two RE surfaces appear in the screenshots, and the demo uses both:

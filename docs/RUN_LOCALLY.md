@@ -1,6 +1,6 @@
 # Run it locally (no Google Cloud needed)
 
-The whole store and the **Ask RE** assistant run on your own computer. With no cloud account, the assistant uses its built-in **mock** brain: rule-based answers over the demo catalog in `/data`. It passes the same test set as the deployed version.
+The whole store and the **Ask Northline** assistant run on your own computer. With no cloud account, the assistant uses its built-in **mock** brain: rule-based answers over the demo catalog in `/data`. It passes the same test set as the deployed version.
 
 Commands below are for **Windows PowerShell**. For macOS, Linux or Google Cloud Shell, see the bash notes under each step.
 
@@ -54,7 +54,7 @@ Things to try:
 - **Mega-menu**: hover Gear, Apparel, Accessories, Merch or Shop by Bike.
 - **Listing**: `http://localhost:3000/shop?cat=gloves`, then filter and sort.
 - **Product page**: size, pincode `452001` (or `744101` for "not deliverable"), Add to Bag.
-- **Chat (Ask RE, bottom right)**:
+- **Chat (Ask Northline, bottom right)**:
   - "I ride a Himalayan, need a jacket for monsoon under 9000", then "only black, size L", then "add the L to my cart"
   - "Show me helmets", then "compare the first two"
   - "Plan gear for a Ladakh trip in June", then "Himalayan, L, men's", then **Add all**

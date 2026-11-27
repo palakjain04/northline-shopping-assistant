@@ -8,16 +8,16 @@
   --color-bar: #1c1c1c;
   --color-panel: #2b2b2b;
   --color-panel-2: #3a3a3a;
-  --color-panel-active: #4a4233;
+  --color-panel-active: #1a2b4a;
   --color-paper: #ffffff;
   --color-mist: #f2f2f2;
   --color-line: #e3e3e3;
   --color-mute: #6b6b6b;
-  --color-re-red: #da281c; /* sampled from BRAND_ASSETS logo */
-  --color-sale-red: #d0241a;
-  --color-gold: #e3a21a;
+  --color-re-red: #1f5fd6; /* brand accent (blue). Token name kept from the RE version */
+  --color-sale-red: #1f5fd6; /* sale badge / low stock: blue in this theme */
+  --color-gold: #7fb2ff; /* light-blue accent on dark backgrounds */
   --color-ok-green: #1e7e36;
-  --color-cream: #f5f1e6;
+  --color-cream: #eaf1fd;
 
   --font-sans: var(--font-montserrat);
   --font-condensed: var(--font-barlow);
@@ -66,7 +66,7 @@
   --muted-foreground: #6b6b6b;
   --accent: #f2f2f2;
   --accent-foreground: #000000;
-  --destructive: #d0241a;
+  --destructive: #1f5fd6;
   --border: #e3e3e3;
   --input: #d6d6d6;
   --ring: #000000;
@@ -133,6 +133,10 @@
   }
   .link-red {
     @apply font-sans inline-flex items-center gap-1 text-[15px] font-bold tracking-wide text-re-red uppercase hover:underline;
+  }
+  /* on dark panels the accent link uses the light blue for contrast */
+  .on-dark .link-red {
+    @apply text-gold;
   }
   .size-pill {
     @apply font-condensed inline-flex h-10 min-w-16 items-center justify-center rounded-full border border-ink px-4 text-[17px] transition-colors;

@@ -16,6 +16,14 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 RNG = random.Random(1901)  # deterministic output
 
+# Product photos: free-licence Unsplash images mapped in data/photos.json
+PHOTOS = json.loads((DATA / "photos.json").read_text(encoding="utf-8"))
+PHOTO_PARAMS = "?w=900&h=1125&fit=crop&q=75&auto=format"
+
+
+def photo_url(key: str, params: str = PHOTO_PARAMS) -> str:
+    return f"https://images.unsplash.com/{PHOTOS['photos'][key]['id']}{params}"
+
 APPAREL = ["S", "M", "L", "XL", "XXL", "3XL"]
 WOMEN = ["XS", "S", "M", "L", "XL"]
 HELMET = ["S", "M", "L", "XL"]
@@ -97,7 +105,7 @@ def p(name, category, sub, gender, price, mrp, sizes, colors, material, season, 
         "isNew": new,
         "tags": tags,
         "features": features,
-        "images": [f"/products/{pid}-1.svg", f"/products/{pid}-2.svg"],
+        "images": [photo_url(k) for k in PHOTOS["products"][pid]],
         "description": desc,
     })
 
@@ -554,6 +562,13 @@ def main() -> None:
     dump("pincodes.json", [{"pincode": c, "city": city, "state": st, "deliverable": d, "days": days, "cod": cod}
                            for c, city, st, d, days, cod in PINCODES])
     dump("profiles.json", PROFILES)
+    credits = ["# Photo credits", "", "All product and page photos are from [Unsplash](https://unsplash.com) under the",
+               "[Unsplash License](https://unsplash.com/license) (free to use, including commercially; credit is",
+               "appreciated, not required). They show the type of item, not the exact fictional products.", "",
+               "| Photo | Photographer |", "|---|---|"]
+    for key, ph in sorted(PHOTOS["photos"].items()):
+        credits.append(f"| [{key}](https://images.unsplash.com/{ph['id']}?w=600) | [{ph['by']}]({ph['page']}) |")
+    (DATA / "PHOTO_CREDITS.md").write_text("\n".join(credits) + "\n", encoding="utf-8")
     print(f"Wrote {len(PRODUCTS)} products and supporting files to {DATA}")
 
 

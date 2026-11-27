@@ -3,38 +3,48 @@ import { Star } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { formatINR, formatINRShort } from "@/lib/format";
 import { swatchFor } from "@/lib/catalog";
+import { BRAND } from "@/lib/brand";
+
+/** Northline mountain-line mark (original artwork). */
+export function BrandMark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 40 28" aria-hidden className={className} fill="none" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M2 25 L14 7 L21 17 L27 10 L38 25" stroke="currentColor" strokeWidth="3.2" />
+      <path d="M2 25 H38" stroke="currentColor" strokeWidth="3.2" opacity="0.45" />
+    </svg>
+  );
+}
 
 /**
- * Client-approved Royal Enfield wordmark (BRAND_ASSETS). Red on dark by default,
- * white for photo overlays. "Gear store · demo" keeps the demo labelling visible.
+ * Text wordmark for the brand in lib/brand.ts. "Demo" stays visible next to it.
+ * tone: "light" = on dark backgrounds, "dark" = on white.
  */
 export function Logo({
   className,
-  variant = "red",
   size = "md",
   label = true,
   tone = "light",
 }: {
   className?: string;
+  /** kept for compatibility with the RE version; ignored */
   variant?: "red" | "white";
   size?: "sm" | "md" | "lg";
   label?: boolean;
   tone?: "light" | "dark";
 }) {
-  const h = size === "sm" ? "h-[18px]" : size === "lg" ? "h-9" : "h-[22px] md:h-7";
+  const text = size === "sm" ? "text-[22px]" : size === "lg" ? "text-[40px]" : "text-[26px] md:text-[32px]";
+  const mark = size === "sm" ? "h-4" : size === "lg" ? "h-8" : "h-5 md:h-6";
   return (
-    <Link href="/" aria-label="Royal Enfield gear store (demo), home" className={cn("group inline-flex items-center gap-3", className)}>
-      {/* eslint-disable-next-line @next/next/no-img-element -- tiny brand file, no optimisation needed */}
-      <img
-        src={variant === "red" ? "/brand/re-logo.avif" : "/brand/re-logo-white.webp"}
-        alt="Royal Enfield"
-        width={variant === "red" ? 1288 : 238}
-        height={variant === "red" ? 182 : 45}
-        className={cn("w-auto", h)}
-      />
+    <Link href="/" aria-label={`${BRAND.fullName} (demo), home`} className={cn("group inline-flex items-center gap-3", className)}>
+      <span className="inline-flex items-center gap-2">
+        <BrandMark className={cn("w-auto text-re-red", mark)} />
+        <span className={cn("font-display leading-none tracking-[0.06em]", text, tone === "light" ? "text-white" : "text-ink")}>
+          {BRAND.name.toUpperCase()}
+        </span>
+      </span>
       {label && (
         <span className={cn("t-eyebrow hidden border-l pl-3 leading-tight sm:inline", tone === "light" ? "border-white/25 text-white/70" : "border-black/20 text-mute")}>
-          Gear store
+          {BRAND.descriptor}
           <br />
           <span className="text-gold">Demo</span>
         </span>

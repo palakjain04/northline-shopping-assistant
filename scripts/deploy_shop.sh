@@ -2,7 +2,8 @@
 # Build and deploy the store front + chat API to Cloud Run as "shop".
 #   source scripts/env.sh && ACCESS_CODE=pick-a-code bash scripts/deploy_shop.sh
 # Options (env vars): PROVIDER=dialogflow|mock (default dialogflow), ACCESS_CODE, DAILY_MSG_LIMIT (60),
-#   PUBLIC=1 (default) to allow unauthenticated access, MIN_INSTANCES (0; use 1 on demo day)
+#   PUBLIC=1 (default) to allow unauthenticated access, MIN_INSTANCES (0; use 1 on demo day),
+#   SERVICE_NAME (default shop-northline, so it can sit next to the RE version's "shop" in the same project)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -10,6 +11,7 @@ cd "$(dirname "$0")/.."
 : "${REGION:?run 'source scripts/env.sh' first}"
 : "${FUNCTIONS_SERVICE_ACCOUNT:?run 'source scripts/env.sh' first}"
 PROVIDER="${PROVIDER:-dialogflow}"
+SERVICE_NAME="${SERVICE_NAME:-shop-northline}"
 if [[ "$PROVIDER" == "dialogflow" && ( -z "${AGENT_ID:-}" || "$AGENT_ID" == TODO* ) ]]; then
   echo "AGENT_ID is not set in scripts/env.sh (agent/README.md step 9). Or deploy with PROVIDER=mock."; exit 1
 fi
@@ -20,7 +22,7 @@ fi
 AUTH_FLAG="--allow-unauthenticated"
 [[ "${PUBLIC:-1}" == "1" ]] || AUTH_FLAG="--no-allow-unauthenticated"
 
-gcloud run deploy shop \
+gcloud run deploy "$SERVICE_NAME" \
   --source . \
   --region="$REGION" \
   --service-account="$FUNCTIONS_SERVICE_ACCOUNT" \
@@ -34,7 +36,7 @@ gcloud run deploy shop \
   $AUTH_FLAG \
   --quiet
 
-URL=$(gcloud run services describe shop --region="$REGION" --format='value(status.url)')
+URL=$(gcloud run services describe "$SERVICE_NAME" --region="$REGION" --format='value(status.url)')
 echo
 echo "Shop is live at: $URL"
 echo "Test it:  BASE=$URL ACCESS_CODE=${ACCESS_CODE:-} node scripts/run_test_prompts.mjs"

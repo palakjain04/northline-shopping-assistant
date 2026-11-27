@@ -1,5 +1,7 @@
 "use client";
 
+import { BRAND } from "@/lib/brand";
+
 import Link from "next/link";
 import { useState } from "react";
 import { CheckCircle2 } from "lucide-react";
@@ -20,7 +22,7 @@ export default function CheckoutPage() {
   if (done)
     return (
       <div className="mx-auto max-w-xl px-4 pt-16 text-center">
-        <title>Order placed | RE Gear Store (demo)</title>
+        <title>{`Order placed | ${BRAND.siteTitle}`}</title>
         <CheckCircle2 className="mx-auto size-14 text-ok-green" strokeWidth={1.25} />
         <h1 className="t-page-title mt-4">Demo order placed</h1>
         <p className="mt-3">Reference {done.ref} · {formatINR(done.total)}</p>
@@ -40,7 +42,7 @@ export default function CheckoutPage() {
 
   return (
     <div className="mx-auto grid max-w-[1200px] gap-10 px-4 pt-8 md:px-12 lg:grid-cols-[1fr_360px]">
-      <title>Checkout | RE Gear Store (demo)</title>
+      <title>{`Checkout | ${BRAND.siteTitle}`}</title>
       <form
         onSubmit={(e) => {
           e.preventDefault();

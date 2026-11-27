@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
   output: "standalone",
   outputFileTracingRoot: repoRoot,
   cacheComponents: true,
+  // Free-licence product and page photos (data/photos.json)
+  images: { remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }] },
   partialPrefetching: true,
   turbopack: {
     root: repoRoot,

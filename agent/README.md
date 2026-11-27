@@ -41,7 +41,7 @@ For `add_to_cart` and `add_to_wishlist` in `tools/client_tools.json`:
 The shop backend answers these (it checks stock in the catalog, tells the browser to update the bag, and returns `{ok, reason}`). The simulator will pause on them and ask you for the output: type `{"ok": true}` to continue.
 
 ## 6. Write the playbook
-1. **Playbooks** -> open the default playbook and rename it **RE Gear Guide**.
+1. **Playbooks** -> open the default playbook and rename it **Northline Gear Guide**.
 2. **Goal**: paste the Goal paragraph from `playbook.md`.
 3. **Instructions**: paste the Instructions bullets. Type `${` to insert the tool references so they link to the real tools.
 4. **Examples**: add the 3 examples (more later from real test runs).

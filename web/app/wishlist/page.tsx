@@ -1,5 +1,7 @@
 "use client";
 
+import { BRAND } from "@/lib/brand";
+
 import Link from "next/link";
 import { getProduct } from "@/lib/catalog";
 import type { Product } from "@/lib/types";
@@ -13,7 +15,7 @@ export default function WishlistPage() {
   const items = ids.map(getProduct).filter((p): p is Product => !!p);
   return (
     <div className="mx-auto max-w-[1760px] px-4 pt-8 md:px-12">
-      <title>Wishlist | RE Gear Store (demo)</title>
+      <title>{`Wishlist | ${BRAND.siteTitle}`}</title>
       <h1 className="t-page-title">Wishlist</h1>
       {!hydrated ? (
         <div className="skeleton mt-8 h-40" />

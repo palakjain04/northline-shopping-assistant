@@ -11,6 +11,7 @@ import { useCart } from "@/stores/cart";
 import { useWishlist } from "@/stores/wishlist";
 import { useAssistant } from "@/stores/assistant";
 import { Logo } from "@/components/shop/bits";
+import { ART, BRAND } from "@/lib/brand";
 
 type MenuKey = string | null;
 
@@ -86,7 +87,7 @@ export function Header() {
               onClick={() => openAssistant(true)}
               className="font-sans hidden h-10 items-center gap-1.5 rounded-full border border-re-red px-4 text-[14px] font-semibold hover:bg-white/10 sm:inline-flex"
             >
-              Ask RE <Sparkles className="size-4 text-re-red" />
+              {BRAND.assistantName} <Sparkles className="size-4 text-re-red" />
             </button>
             <Link href="/wishlist" className="relative grid size-11 place-items-center rounded-full hover:bg-white/10" aria-label={`Wishlist, ${wish} ${wish === 1 ? "item" : "items"}`}>
               <Heart className="size-6" strokeWidth={1.5} />
@@ -167,11 +168,11 @@ export function Header() {
                     ))
                 : active && (
                     <>
-                      <Tile href={`/shop?cat=${categorySlug(active)}`} img={`/art/tiles/${categorySlug(active)}.svg`} label={`Shop ${active}`} />
+                      <Tile href={`/shop?cat=${categorySlug(active)}`} img={ART.tile(active)} label={`Shop ${active}`} />
                       {topIn(active) && (
                         <Tile href={`/product/${topIn(active).id}`} img={topIn(active).images[1]} label={`Bestseller: ${topIn(active).name}`} />
                       )}
-                      <Tile href={`/shop?cat=${categorySlug(active)}&sort=new`} img="/art/story.svg" label="New arrivals" className="hidden xl:block" />
+                      <Tile href={`/shop?cat=${categorySlug(active)}&sort=new`} img={ART.story} label="New arrivals" className="hidden xl:block" />
                     </>
                   )}
             </div>
@@ -260,7 +261,7 @@ function MobileDrawer({ onClose, onAsk }: { onClose: () => void; onAsk: () => vo
         </button>
       </div>
       <button type="button" onClick={onAsk} className="mx-4 mt-4 flex h-12 items-center justify-center gap-2 rounded-full border border-re-red font-semibold">
-        Ask RE <Sparkles className="size-4 text-re-red" />
+        {BRAND.assistantName} <Sparkles className="size-4 text-re-red" />
       </button>
       {[...DEPARTMENTS.map((d) => ({ name: d.name, items: d.categories.map((c) => ({ label: c, href: `/shop?cat=${categorySlug(c)}` })) })),
         { name: "Shop by Bike", items: bikes.map((b) => ({ label: b.name, href: `/shop?bike=${b.id}` })) }].map((g) => (

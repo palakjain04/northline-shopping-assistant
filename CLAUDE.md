@@ -1,81 +1,117 @@
-# CLAUDE.md — Royal Enfield Accessories & Apparel Shopping Assistant (Google Cloud build)
+STACK DECISION (2026-11-23, overrides anything below that conflicts)
+- Target platform is Google Cloud, per docs/PLAN.md and docs/gcp-reference: Agent Search index, Cloud Run functions as tools, a Conversational Agents (Dialogflow CX) playbook agent on Gemini (newer than 2.5), region asia-south1.
+- Front end stays the Next.js app described below with OUR OWN chat UI (not df-messenger). Its /api/chat calls the agent server-side via lib/assistant/provider.ts.
+- PROVIDER=dialogflow | mock. OpenRouter is no longer the primary path; keep it only as an optional fallback if the user asks.
+- Hosting: Cloud Run service "shop" (not Vercel).
+- This machine has no GCP access. Build and test in mock mode here; the user deploys from another machine via GitHub using docs/GCP_DEPLOY_GUIDE.md. Keep that guide current after each milestone.
+- THIS REPO IS THE NEUTRAL-BRAND VARIANT (2026-11-27): fictional brand "Northline Moto Gear", assistant "Ask Northline". Theme = blue accent (#1f5fd6) + black + white, no red. No Royal Enfield logo or name in the UI. Name/art live in web/lib/brand.ts, colours in web/app/globals.css (token names like `re-red` are kept for code compatibility but hold blue values). Product and page photos are free-licence Unsplash images mapped in data/photos.json (credits in data/PHOTO_CREDITS.md). Product ids keep the RE-XXX-000 format. Every change from the RE version is listed in docs/CHANGES_FROM_RE_VERSION.md; keep that list current.
+- Brand (RE version only, not this repo): Royal Enfield logo files from /BRAND_ASSETS, brand red #da281c.
+- Design reference: the store pages follow royalenfield.store (white body, black top bar, condensed type), the menus/hero follow royalenfield.com (dark). See DESIGN_NOTES.md.
 
-## ROLE
-You are a senior engineer helping me build a client-ready DEMO of a Royal Enfield accessories and apparel store with an AI shopping assistant. I have the client's permission. This is a demo: all data is sample data and must be labelled as such ("Demo - not a live store").
+ROLE
+You are a senior full-stack engineer and product designer. You are helping me build a polished, client-ready DEMO of an e-commerce website for Royal Enfield's Accessories & Apparel, with an embedded AI shopping assistant inspired by the interaction patterns of Macy's shopping assistant. I have the client's permission. This is a demo only: all data is fictional and must be labeled as such.
 
-## THE FLOW TO FOLLOW (mandatory)
-Follow the two reference PDFs in /docs/gcp-reference. Do not switch to another stack.
-- 01_how_it_was_built.pdf = the previous project (merch marketplace) that we are reusing. Copy its architecture, build order, fixes and lessons.
-- 02_repeatable_playbook.pdf = the phases, exit checks, design rules and checklists.
-Read both fully before anything else.
+GOAL
+1. Build a storefront that visually and structurally feels like the Royal Enfield website's gear/accessories/apparel section (dark, premium, heritage-adventure feel).
+2. Build a floating AI shopping assistant on every page that answers with rich UI (product carousels, comparisons, bundles, chips, add-to-cart), powered by an LLM served through OpenRouter (OpenAI-compatible API) with tool/function calling over a local mock catalog.
 
-## STACK (same as the previous project)
-- Google Cloud project with billing and a budget alert; region asia-south1 (Mumbai); Agent Search index uses location "global".
-- Agent: Conversational Agents (new name for Dialogflow CX), model = Gemini. IMPORTANT: Gemini 2.5 retires on 23 Dec 2026, so choose a newer Gemini model that is available in the console. Do not use 2.5.
-- Retrieval: Agent Search (Discovery Engine), "Custom search (general)" app, data store from Cloud Storage, data type Tabular/E-commerce (NOT plain JSONL; that failed for all items before). Generative features OFF.
-- Tools: Cloud Functions (2nd gen, Python, use a supported runtime, not 3.10) running as a dedicated read-only service account.
-- Front end: one Cloud Function named `shop` that serves the store page and a JSON API. Chat = Conversational Messenger (Integrations > Conversational Messenger > Unauthenticated API) embedded in the same page. Product photo cards and chips come through custom payloads.
-- Do NOT use Next.js, Vercel, OpenRouter or the Anthropic API. Gemini inside Conversational Agents is the model.
+SCOPE
+In: home, category listing (filters + sort), product detail, cart, wishlist, search, assistant.
+Out: real payments, auth, real inventory, bike sales or service. Mock checkout only.
 
-## WHAT TO BUILD
-1. Royal Enfield-style store front (served by the `shop` function): home, search, department filters (apparel, riding gear, luggage, bike accessories, merch), sort, product page with sizes / colors / bike fitment, cart saved in the browser, mock checkout. Dark, premium, heritage-adventure look matched to /reference screenshots. Never copy Royal Enfield's code, text or images; use placeholders or items from /BRAND_ASSETS only.
-2. Chat assistant with three tools (agent "version 4" design from the previous project):
-   - search_products: concrete requests with filters (category, gender, price, size, color, bike model, brand).
-   - search_catalog: vague, style or gift requests, via Agent Search.
-   - get_product: details, comparison, sizes and stock.
-   Product ids written by the agent are turned into photo cards by the page, with follow-up chips and Add to cart.
-3. Sample customer profiles (name, bike owned, size, past views) so the assistant can personalise. Fictional only.
+REFERENCES
+Look in /reference for screenshots of the Royal Enfield site and the Macy's assistant. Before writing code, study them and write DESIGN_NOTES.md covering: color palette (hex), typography (families, sizes, weights, casing), spacing, card anatomy, header/mega-menu, footer, hero treatment, and the 10 assistant interaction patterns you will replicate. Do not copy proprietary code, logos, or images; recreate the look with original/placeholder assets. Ask me for any asset you need.
 
-## CLONE FIDELITY: how closely to copy the Royal Enfield apparel / gear store
-Goal: a visitor should feel they are on the Royal Enfield apparel and gear section. Match it as closely as possible in:
-- Page types and information architecture: home, department/category listing, product page, cart, search, wishlist, footer pages (as simple stubs).
-- Layout: header and mega-menu structure, hero, category tiles, grid density, filter sidebar, product card anatomy, product page (gallery, size selector, fit, delivery check), sticky elements, footer.
-- Look and feel: colors, type style and casing, spacing, button and hover behavior, motion, mobile behavior. Measure these from /reference screenshots and write the exact values into DESIGN_NOTES.md.
-- Category names and navigation labels, as seen in the screenshots.
-Do NOT copy: their source code, their exact text and product copy, their photos, their logo or trademarks, or their fonts unless licensed. Use original copy, placeholder or approved images (BRAND_ASSETS), a "RE-style" wordmark placeholder, and keep the footer note "Demo - not a live store - sample data". If I give you an approved asset pack, use it.
-Work from screenshots I provide. If a page or state is missing from /reference, ask me for a screenshot instead of guessing. Build one page type at a time and show me a side-by-side check against the reference before moving on.
+TECH STACK
+Next.js (App Router) + TypeScript, Tailwind CSS, shadcn/ui, Framer Motion, Embla Carousel, Zustand, and the OpenAI-compatible SDK (openai npm package) pointed at https://openrouter.ai/api/v1. Local JSON data. OPENROUTER_API_KEY only in .env.local, used only in server routes. Deployable to Vercel.
 
-## DATA (Phase 1, do this first and validate it)
-Create in /data, as JSON Lines, all fictional:
-- catalog_jsonlines.json (one product per line): id, product_id, title, category, link (image address), description, color, gender, brand, plus price, mrp, sizes, bike_fitment[], tags[], season, stock.
-- Gender-tagged apparel so the assistant never mixes men's and women's (enforce this in the tool filter, not only in the prompt).
-- bike_fitment.json (bike model -> compatible product ids), customer_profiles.json, offers.json, size_guides.json.
-- 150 to 300 products is enough. Include low-stock, discounted and bike-specific items.
-- Write scripts/validate_data.py: unique ids, no empty required fields, allowed values only, numbers stored as numbers, image links open. Zero errors before moving on.
-- Image link rule: the `shop` image route tries the original link, then falls back to a generated illustration (like the previous project).
+AI PROVIDER LAYER
+- Put every model call behind ONE file: /lib/assistant/provider.ts. Nothing else may call a model directly.
+- .env.local settings: PROVIDER=openrouter | mock, OPENROUTER_API_KEY, OPENROUTER_MODEL (default a free tool-calling model; list 2-3 free model ids with the "fallbacks" option so OpenRouter tries the next if one is rate-limited).
+- Free OpenRouter models have low daily request limits, so: keep prompts compact (send id, name, price, key tags, not full descriptions), cap max_tokens around 600, send only the last 10 messages, and cache catalog lookups.
+- Before relying on a model, TEST that it supports tool calling on OpenRouter and passes the prompts in /docs/TEST_PROMPTS.md. If a free model handles tools badly, tell me and suggest alternatives.
+- Build a PROVIDER=mock mode (rule-based search over the JSON catalog that returns the same UI blocks) so the UI can be built, tested and rehearsed with zero API calls and works as the fallback if the API fails or the limit is hit.
+- Show a friendly error with a retry chip if the model call fails; never show raw errors.
+- Add a simple access code and per-session daily message limit on /api/chat before any public deploy.
 
-## PHASES (from the playbook; do not move on until the exit check passes)
-0 Discovery and design (use /docs/REQUIREMENTS.md, write 10 example conversations) → 1 Data foundation → 2 Retrieval layer (Agent Search; write 10 test searches with expected results) → 3 Tools (Cloud Functions; test each with a direct web request first) → 4 Agent design (playbook text, three tools, guardrails) → 5 Front end (`shop` + messenger + cards) → 6 Testing (50 to 100 questions, see /docs/TEST_PROMPTS.md) → 7 Pilot/monitoring (optional for demo) → 8 Handover and clean-up.
-Schedule: six milestones of three days each, one named deliverable per milestone (see /docs/PLAN.md).
+DATA
+Generate data/products.json with 60-80 realistic fictional products across: Riding Jackets, Riding Pants, Helmets, Gloves, Boots, Luggage, Protection, Bike Accessories, Tees, Hoodies, Caps, Merchandise. Each product has: id, name, category, subcategory, price (INR), mrp, rating, reviewCount, sizes, colors, material, season, riderType, compatibleBikes, tags, features, images, stock, description. Include variety: low stock, discounted, bike-specific. Also create offers.json, sizeGuides.json, bikes.json (current RE models), and a mock pincode list. Add DATA.md stating everything is fictional. Show a "Demo - not a live store" note in the footer.
 
-## DESIGN RULES (from the playbook)
-- Hard rules live in code and data, not only in the prompt (gender, category, price limits, stock).
-- Facts come from tools only. Never invent products, prices, stock, offers or policies. Every price in a reply or confirmation must come from a tool result.
-- Prefer direct tools over flows for passing values.
-- Ask at most one clarifying question; search first. Remember budget, size, bike, gender for the whole conversation.
-- Show, do not only tell: photo cards, short comparisons.
-- Never claim an action happened unless a tool confirmed it (cart and checkout are demo only; say so).
-- Build and test one layer at a time: data, index, tools, agent, page.
-- Keep cost visible: budget alert, max instances, clean-up script.
-- Stay in scope (accessories and apparel); politely redirect bike sales, service or off-topic questions. Understand English and Hinglish.
+STOREFRONT REQUIREMENTS
+- Header with logo placeholder, mega-menu (Gear, Apparel, Accessories, Merch), search, wishlist, cart with live badge.
+- Home: hero, category tiles, "shop by bike" strip, featured carousel, offers banner, rider-story section.
+- PLP: filters (category, price, size, color, bike model, rider type, rating), sort, grid, skeleton loading.
+- PDP: gallery, size selector, color swatches, bike compatibility, delivery pincode check, offers, reviews summary, "complete the kit" suggestions.
+- Cart/Wishlist with persistence (localStorage), mock checkout screen.
+- Fully responsive, accessible (keyboard, ARIA, contrast), fast.
 
-## KNOWN PITFALLS (already hit in the previous project)
-- Every new Cloud Shell session forgets variables. Keep ALL names in scripts/env.sh and `source` it before every command.
-- Permission errors: enabling APIs, creating service accounts, Service Account User on the function's account, Service Usage Consumer for Cloud Run source deploys. Tell me exactly which role is missing and who to ask.
-- Search import fails for every item = wrong data type; use Tabular/E-commerce.
-- Schema update (PATCH to Discovery Engine v1beta data store schema) needed so fields are retrievable/searchable; indexing takes 10 to 15 minutes.
-- Product search crashed when a flow got no parameter; use tools, not flows.
-- Cold start makes the first call slow; keep min instance 1 for demo day only.
-- Re-test prices in confirmations before every demo.
+ASSISTANT REQUIREMENTS
+UI: floating launcher with greeting bubble; chat panel (bottom-right on desktop, full-screen sheet on mobile); message list; streaming text with typing indicator; input with send and optional voice (Web Speech API); suggested prompt chips on open; follow-up chips after each answer; smooth Framer Motion transitions.
 
-## WORKING METHOD
-1. Read the PDFs, /docs, /reference, /BRAND_ASSETS. Then write DESIGN_NOTES.md (palette, type, layout, assistant patterns) and PLAN.md update; show me and wait for approval.
-2. Prepare everything as files and scripts in this folder (data, validators, deploy_*.sh, env.sh, agent instructions, web page). If I have gcloud authenticated here, run them; otherwise give me the exact commands to paste in Cloud Shell, one step at a time, and wait for the output.
-3. After each phase: show what works, what is broken, what is next (5 lines), and check the exit check from the playbook.
-4. Before any big change, give me the plan in 5 lines and wait for OK.
-5. Ask me if any reference, asset, permission or console setting is missing. Never guess a model name, id, or role.
-6. Do not add libraries or services outside this stack without telling me why.
-7. Never put secrets in files that get committed; none are needed for this stack (service account identity is used).
-8. Finish with scripts/cleanup.sh and a short handover doc (resource names appendix, like the previous project).
+Rich blocks rendered from structured JSON:
+- carousel (products with image, price, rating, quick-add, view)
+- comparison (2-3 products side by side)
+- bundle (set of products with total price and "Add all")
+- size_guide
+- cart_confirmation
+- chips
+- offer_card
+- delivery_result
 
-START by confirming you understand, then list up to 5 questions (project id, region confirmation, which roles I have, which Gemini models appear in my console, whether public function URLs are allowed in my organisation), then begin Phase 0.
+Backend: POST /api/chat accepts { messages, pageContext, cartSummary, preferences }. Use the provider layer with tool/function calling and run a tool loop. Tools:
+- search_products(query, category, price_max, price_min, size, color, bike_model, rider_type, sort)
+- get_product(id)
+- compare_products(ids)
+- build_bundle(goal, budget, bike_model, season)
+- get_size_guide(product_type)
+- add_to_cart(id, size, color, qty)
+- add_to_wishlist(id)
+- check_delivery(pincode)
+- get_offers()
+The route converts tool results into UI blocks and streams text plus blocks to the client. Validate that every product id returned exists in the catalog.
+
+Behavior rules (put in the system prompt):
+- Recommend only products returned by tools. Never invent products, prices, stock, or offers.
+- Ask at most one clarifying question at a time, only if it materially changes results.
+- Keep text short; let UI blocks carry the detail.
+- Always end with 2-4 relevant follow-up chips.
+- Be page-aware (current product/category, cart contents) and remember session preferences (bike, budget, size).
+- Mention safety features (armour, certification) naturally for riding gear.
+- Stay in scope (accessories and apparel); politely redirect otherwise.
+- Handle no-results gracefully with close alternatives.
+- Understand English and Hinglish.
+- Voice: confident, adventurous, heritage-aware, never pushy.
+
+Wow features (after MVP works): gift finder flow, trip planner ("Leh ride in June" -> layered gear bundle), "complete the look" on PDP, store-expert handoff mock.
+
+WORKING METHOD
+1. Read /reference, then write DESIGN_NOTES.md and a PLAN.md with phases and a checklist. Show me both and wait for my approval.
+2. Build in phases: 0 setup, 1 design system, 2 data, 3 storefront pages, 4 assistant UI shell with mocked replies, 5 rich blocks, 6 Claude integration with tools, 7 context and memory, 8 polish and mobile, 9 QA and deploy.
+3. After each phase: run the app, test it, fix errors, and give me a 5-line summary (done / broken / next). Commit with a clear message.
+4. Keep components small and typed. Put all assistant prompts and tool schemas in /lib/assistant so they are easy to edit.
+5. If a decision is ambiguous and expensive to redo, ask me one concise question. Otherwise choose sensible defaults and tell me what you chose.
+6. Do not add features outside this scope without asking.
+
+QUALITY BAR
+It must look and feel like a real premium brand site, not a template. No lorem ipsum, no broken images (use consistent placeholders), no console errors, Lighthouse performance and accessibility above 90, assistant first token under 2 seconds.
+
+ACCEPTANCE TESTS
+The assistant must correctly handle: "Himalayan jacket for monsoon under 9000", "show helmets", "compare the first two", "what goes with this jacket" (on a PDP), "gift for brother with Classic 350 under 3000", "gear for Ladakh in June", "add L to cart", "deliver to 452001?", "do you sell bikes?", an impossible query (graceful no-result), and a Hinglish query ("mujhe winter gloves chahiye").
+
+PROJECT FILES YOU MUST READ FIRST
+- /reference/royal-enfield and /reference/macys-assistant: screenshots (file names describe each screen)
+- /BRAND_ASSETS: approved logo, fonts, photos (if empty, use neutral placeholders; do not download brand images from the web)
+- /docs/REQUIREMENTS.md: client goals and audience
+- /docs/DEMO_SCRIPT.md: the exact flow the demo must support
+- /docs/TEST_PROMPTS.md: run every prompt after the assistant is built and report pass/fail
+- /docs/MASTER_GUIDE.md: background guide (architecture, features, phases)
+
+HARD RULES
+- Never invent facts about Royal Enfield: no real prices, specs, policies, or offers. Use only data in /data.
+- Before any big change, tell me the plan in 5 lines and wait for my OK.
+- After every phase, run the app and show what works and what does not. Never say "done" unless you tested it.
+- If a reference or asset is missing, ask me instead of guessing.
+- Do not install new libraries without telling me why.
+- Never commit .env.local or any API key. Make sure .gitignore covers it.
+
+Change the provider layer to read OPENROUTER_MODELS (comma-separated, first is primary). Try them in order: if one fails, is rate-limited, or returns a broken tool call, fall back to the next, and finally to mock mode. Log which model answered during development. Update .env.example.

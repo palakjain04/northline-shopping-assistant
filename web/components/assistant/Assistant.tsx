@@ -9,6 +9,8 @@ import { ASSISTANT_NAME, DISCLAIMER, GREETING_BUBBLE, NOTICE, STARTER_CHIPS, WEL
 import { cn } from "@/lib/utils";
 import { useAssistant, type UiMessage } from "@/stores/assistant";
 import { useHydrated } from "@/components/useHydrated";
+import { BrandMark } from "@/components/shop/bits";
+import { ART, BRAND } from "@/lib/brand";
 import { BlockView, Chips } from "./blocks";
 import { askAssistant } from "./useChat";
 
@@ -138,8 +140,7 @@ function Panel({ onClose }: { onClose: () => void }) {
       >
         <header className="flex items-start justify-between gap-4 px-5 pt-5 md:px-10 md:pt-8">
           <div className="flex items-center gap-3">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/re-logo.avif" alt="Royal Enfield" width={1288} height={182} className="h-[18px] w-auto md:h-5" />
+            <BrandMark className="h-5 w-auto text-re-red md:h-6" />
             <span aria-hidden className="h-7 w-px bg-line" />
             <h2 className="flex items-start text-[24px] font-bold tracking-tight md:text-[28px]">
               {ASSISTANT_NAME}
@@ -199,9 +200,8 @@ function Welcome({ compact }: { compact: boolean }) {
   return (
     <div>
       <div className="on-dark relative isolate overflow-hidden bg-bar px-6 py-7 text-white">
-        <Image src="/art/assistant.svg" alt="" fill unoptimized className="-z-10 object-cover opacity-70" />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/brand/re-logo-white.webp" alt="Royal Enfield" width={238} height={45} className="h-6 w-auto" />
+        <Image src={ART.assistant} alt="" fill unoptimized className="-z-10 object-cover opacity-45" />
+        <p className="flex items-center gap-2"><BrandMark className="h-5 w-auto text-gold" /><span className="font-display text-[24px] leading-none tracking-[0.06em]">{BRAND.name.toUpperCase()}</span></p>
         <p className="font-serif mt-4 text-[28px] leading-tight md:text-[32px]">Describe the ride.<br />We&apos;ll find the gear.</p>
         <p className="mt-2 text-[15px] text-white/85">Bike, route, weather, budget: say it like you would to a store expert.</p>
       </div>

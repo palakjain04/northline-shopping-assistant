@@ -1,0 +1,593 @@
+{
+ "_comment": "Free-licence photos from Unsplash (unsplash.com/license: free to use, commercial use allowed, no permission needed). Each product gets [main, second] photo keys. Photos show the TYPE of item, not the exact fictional product. Edit here, then run scripts/seed_catalog.py.",
+ "source": "https://unsplash.com",
+ "photos": {
+  "hel2": {
+   "id": "photo-1627530980937-b8721b91506a",
+   "by": "@isthatbrock",
+   "page": "https://unsplash.com/@isthatbrock"
+  },
+  "hel3": {
+   "id": "photo-1494030575520-dd03dd6aeb04",
+   "by": "@heyquilia",
+   "page": "https://unsplash.com/@heyquilia"
+  },
+  "hel4": {
+   "id": "photo-1610900656436-1baa9fbe8d05",
+   "by": "@odelberth",
+   "page": "https://unsplash.com/@odelberth"
+  },
+  "hel5": {
+   "id": "photo-1623038868323-7d39ec58eefe",
+   "by": "@jeremybishop",
+   "page": "https://unsplash.com/@jeremybishop"
+  },
+  "hel6": {
+   "id": "photo-1571819507488-0e1dfe7cc22d",
+   "by": "@nvnsxn",
+   "page": "https://unsplash.com/@nvnsxn"
+  },
+  "hel7": {
+   "id": "photo-1779263724237-fcfa6f23a5c2",
+   "by": "@nazariykovalov",
+   "page": "https://unsplash.com/@nazariykovalov"
+  },
+  "hel8": {
+   "id": "photo-1605669164963-491b2ddc050b",
+   "by": "@kgadia87",
+   "page": "https://unsplash.com/@kgadia87"
+  },
+  "jac1": {
+   "id": "photo-1628035514544-ebd32b766089",
+   "by": "@kgadia87",
+   "page": "https://unsplash.com/@kgadia87"
+  },
+  "jac2": {
+   "id": "photo-1581425157521-c2948bde6614",
+   "by": "@gijsparadijs",
+   "page": "https://unsplash.com/@gijsparadijs"
+  },
+  "jac3": {
+   "id": "photo-1761747439833-9ab9e385dfc5",
+   "by": "@ozzzyphotos",
+   "page": "https://unsplash.com/@ozzzyphotos"
+  },
+  "jac5": {
+   "id": "photo-1605309339511-eb08e60c216c",
+   "by": "@razvan_mirel",
+   "page": "https://unsplash.com/@razvan_mirel"
+  },
+  "jac8": {
+   "id": "photo-1654720110542-dddee085756f",
+   "by": "@whiskeymike",
+   "page": "https://unsplash.com/@whiskeymike"
+  },
+  "pan1": {
+   "id": "photo-1782554148809-eee814b5f8b7",
+   "by": "@freefolkphoto",
+   "page": "https://unsplash.com/@freefolkphoto"
+  },
+  "pan2": {
+   "id": "photo-1770130697254-d965c05d2ee0",
+   "by": "@okayjet",
+   "page": "https://unsplash.com/@okayjet"
+  },
+  "pan3": {
+   "id": "photo-1767268898029-f74b02ed8dfd",
+   "by": "@mehedi012",
+   "page": "https://unsplash.com/@mehedi012"
+  },
+  "glo1": {
+   "id": "photo-1792591965213-0df73aff658d",
+   "by": "@lilalbie",
+   "page": "https://unsplash.com/@lilalbie"
+  },
+  "glo3": {
+   "id": "photo-1642850470069-769d2dcc85f8",
+   "by": "@atomriders",
+   "page": "https://unsplash.com/@atomriders"
+  },
+  "glo4": {
+   "id": "photo-1763919417453-dea1172b98fa",
+   "by": "@aizatshah",
+   "page": "https://unsplash.com/@aizatshah"
+  },
+  "glo5": {
+   "id": "photo-1779791250933-a7f2d709ffc1",
+   "by": "@iaman_upadhyay",
+   "page": "https://unsplash.com/@iaman_upadhyay"
+  },
+  "boo1": {
+   "id": "photo-1725387023639-28e9a42a83b1",
+   "by": "@tamassaro",
+   "page": "https://unsplash.com/@tamassaro"
+  },
+  "boo2": {
+   "id": "photo-1725386391776-2cbbedb21aa3",
+   "by": "@tamassaro",
+   "page": "https://unsplash.com/@tamassaro"
+  },
+  "boo4": {
+   "id": "photo-1775900556949-4e66ba28abc2",
+   "by": "@haberdoedas",
+   "page": "https://unsplash.com/@haberdoedas"
+  },
+  "boo5": {
+   "id": "photo-1582716510825-0ea3f7bd8334",
+   "by": "@gijsparadijs",
+   "page": "https://unsplash.com/@gijsparadijs"
+  },
+  "lug1": {
+   "id": "photo-1541417770319-381fc687373c",
+   "by": "@weareambitious",
+   "page": "https://unsplash.com/@weareambitious"
+  },
+  "lug2": {
+   "id": "photo-1723121248439-88ffcb5d94c5",
+   "by": "@ggplum0728",
+   "page": "https://unsplash.com/@ggplum0728"
+  },
+  "lug3": {
+   "id": "photo-1575312363468-c8455fb38a76",
+   "by": "@benjaminhassel",
+   "page": "https://unsplash.com/@benjaminhassel"
+  },
+  "lug4": {
+   "id": "photo-1764747995485-e4ce322e8aa9",
+   "by": "@godze",
+   "page": "https://unsplash.com/@godze"
+  },
+  "lug5": {
+   "id": "photo-1540881515465-a77ee081ac31",
+   "by": "@samrat_khadka",
+   "page": "https://unsplash.com/@samrat_khadka"
+  },
+  "pro2": {
+   "id": "photo-1788421844387-5b14100dd9f5",
+   "by": "@hugorshots",
+   "page": "https://unsplash.com/@hugorshots"
+  },
+  "pro3": {
+   "id": "photo-1699595116019-7aa13eba2bfc",
+   "by": "@nimmafotugrapher",
+   "page": "https://unsplash.com/@nimmafotugrapher"
+  },
+  "pro4": {
+   "id": "photo-1788421845004-62ba196cf860",
+   "by": "@hugorshots",
+   "page": "https://unsplash.com/@hugorshots"
+  },
+  "acc1": {
+   "id": "photo-1777228432384-afcc121f1775",
+   "by": "@thecurlyone",
+   "page": "https://unsplash.com/@thecurlyone"
+  },
+  "acc2": {
+   "id": "photo-1671834214096-6aa88bd6470d",
+   "by": "@hooman_r",
+   "page": "https://unsplash.com/@hooman_r"
+  },
+  "acc4": {
+   "id": "photo-1774133431278-32ee67540eed",
+   "by": "@emack1",
+   "page": "https://unsplash.com/@emack1"
+  },
+  "acc5": {
+   "id": "photo-1759776421390-a6c66fbcedbe",
+   "by": "@eisner",
+   "page": "https://unsplash.com/@eisner"
+  },
+  "acc7": {
+   "id": "photo-1762672233490-51df7332f139",
+   "by": "@pedropmpf",
+   "page": "https://unsplash.com/@pedropmpf"
+  },
+  "tee3": {
+   "id": "photo-1581655353564-df123a1eb820",
+   "by": "@uyk",
+   "page": "https://unsplash.com/@uyk"
+  },
+  "tee4": {
+   "id": "photo-1571455786673-9d9d6c194f90",
+   "by": "@jibarox",
+   "page": "https://unsplash.com/@jibarox"
+  },
+  "hoo1": {
+   "id": "photo-1556821840-3a63f95609a7",
+   "by": "@jannesjacobs",
+   "page": "https://unsplash.com/@jannesjacobs"
+  },
+  "hoo2": {
+   "id": "photo-1579572331145-5e53b299c64e",
+   "by": "@philipp_lansing",
+   "page": "https://unsplash.com/@philipp_lansing"
+  },
+  "hoo4": {
+   "id": "photo-1620799140188-3b2a02fd9a77",
+   "by": "@mediamodifier",
+   "page": "https://unsplash.com/@mediamodifier"
+  },
+  "cap1": {
+   "id": "photo-1588850561407-ed78c282e89b",
+   "by": "@mediamodifier",
+   "page": "https://unsplash.com/@mediamodifier"
+  },
+  "cap2": {
+   "id": "photo-1521369909029-2afed882baee",
+   "by": "@palon",
+   "page": "https://unsplash.com/@palon"
+  },
+  "cap3": {
+   "id": "photo-1560774358-d727658f457c",
+   "by": "@angelmonsanto_raw",
+   "page": "https://unsplash.com/@angelmonsanto_raw"
+  },
+  "cap4": {
+   "id": "photo-1777455163879-92852416eb36",
+   "by": "@kirkdulalia",
+   "page": "https://unsplash.com/@kirkdulalia"
+  },
+  "mer1": {
+   "id": "photo-1481973946307-512988dde8b1",
+   "by": "@clemono",
+   "page": "https://unsplash.com/@clemono"
+  },
+  "mer3": {
+   "id": "photo-1624538000860-24716b9050f2",
+   "by": "@surajjnv",
+   "page": "https://unsplash.com/@surajjnv"
+  },
+  "mer4": {
+   "id": "photo-1614330316567-11d8e572db16",
+   "by": "@emkal",
+   "page": "https://unsplash.com/@emkal"
+  },
+  "mer6": {
+   "id": "photo-1575908539614-ff89490f4a78",
+   "by": "@hocza",
+   "page": "https://unsplash.com/@hocza"
+  },
+  "her1": {
+   "id": "photo-1763568088984-e6a507ab4219",
+   "by": "@ankith_m",
+   "page": "https://unsplash.com/@ankith_m"
+  },
+  "her4": {
+   "id": "photo-1771427795503-74fa80babf5d",
+   "by": "@volva19",
+   "page": "https://unsplash.com/@volva19"
+  },
+  "her5": {
+   "id": "photo-1771184031738-7ff9bae1965e",
+   "by": "@ruiz_nexo",
+   "page": "https://unsplash.com/@ruiz_nexo"
+  },
+  "her7": {
+   "id": "photo-1590507022928-b8db9b188154",
+   "by": "@jusdevoyage",
+   "page": "https://unsplash.com/@jusdevoyage"
+  }
+ },
+ "products": {
+  "RE-JKT-001": [
+   "jac2",
+   "jac1"
+  ],
+  "RE-JKT-002": [
+   "jac5",
+   "pro2"
+  ],
+  "RE-JKT-003": [
+   "jac1",
+   "jac5"
+  ],
+  "RE-JKT-004": [
+   "jac5",
+   "jac2"
+  ],
+  "RE-JKT-005": [
+   "jac3",
+   "her4"
+  ],
+  "RE-JKT-006": [
+   "jac3",
+   "hel2"
+  ],
+  "RE-JKT-007": [
+   "jac8",
+   "boo2"
+  ],
+  "RE-JKT-008": [
+   "jac8",
+   "jac2"
+  ],
+  "RE-PNT-001": [
+   "pan2",
+   "pan1"
+  ],
+  "RE-PNT-002": [
+   "pan1",
+   "pro2"
+  ],
+  "RE-PNT-003": [
+   "boo2",
+   "pan3"
+  ],
+  "RE-PNT-004": [
+   "pan1",
+   "boo1"
+  ],
+  "RE-PNT-005": [
+   "boo2",
+   "boo1"
+  ],
+  "RE-HLM-001": [
+   "hel2",
+   "hel5"
+  ],
+  "RE-HLM-002": [
+   "hel3",
+   "hel6"
+  ],
+  "RE-HLM-003": [
+   "hel5",
+   "hel4"
+  ],
+  "RE-HLM-004": [
+   "hel4",
+   "hel5"
+  ],
+  "RE-HLM-005": [
+   "hel7",
+   "hel2"
+  ],
+  "RE-HLM-006": [
+   "hel6",
+   "hel3"
+  ],
+  "RE-HLM-007": [
+   "hel2",
+   "hel7"
+  ],
+  "RE-HLM-008": [
+   "hel4",
+   "hel6"
+  ],
+  "RE-GLV-001": [
+   "glo1",
+   "glo4"
+  ],
+  "RE-GLV-002": [
+   "glo4",
+   "glo1"
+  ],
+  "RE-GLV-003": [
+   "glo1",
+   "glo5"
+  ],
+  "RE-GLV-004": [
+   "glo5",
+   "glo4"
+  ],
+  "RE-GLV-005": [
+   "glo3",
+   "hel8"
+  ],
+  "RE-GLV-006": [
+   "glo3",
+   "glo1"
+  ],
+  "RE-GLV-007": [
+   "hel8",
+   "glo3"
+  ],
+  "RE-BOT-001": [
+   "boo5",
+   "boo1"
+  ],
+  "RE-BOT-002": [
+   "boo1",
+   "boo4"
+  ],
+  "RE-BOT-003": [
+   "boo4",
+   "boo2"
+  ],
+  "RE-BOT-004": [
+   "boo2",
+   "boo5"
+  ],
+  "RE-BOT-005": [
+   "boo1",
+   "boo4"
+  ],
+  "RE-LUG-001": [
+   "lug4",
+   "lug5"
+  ],
+  "RE-LUG-002": [
+   "lug1",
+   "lug5"
+  ],
+  "RE-LUG-003": [
+   "lug2",
+   "acc2"
+  ],
+  "RE-LUG-004": [
+   "lug2",
+   "lug3"
+  ],
+  "RE-LUG-005": [
+   "lug1",
+   "lug3"
+  ],
+  "RE-LUG-006": [
+   "lug1",
+   "her5"
+  ],
+  "RE-PRT-001": [
+   "pro3",
+   "pro4"
+  ],
+  "RE-PRT-002": [
+   "pro4",
+   "pro2"
+  ],
+  "RE-PRT-003": [
+   "pan1",
+   "pro2"
+  ],
+  "RE-PRT-004": [
+   "tee4",
+   "her4"
+  ],
+  "RE-PRT-005": [
+   "pro2",
+   "her4"
+  ],
+  "RE-PRT-006": [
+   "lug3",
+   "pro4"
+  ],
+  "RE-ACC-001": [
+   "acc7",
+   "lug2"
+  ],
+  "RE-ACC-002": [
+   "lug5",
+   "acc7"
+  ],
+  "RE-ACC-003": [
+   "lug4",
+   "lug5"
+  ],
+  "RE-ACC-004": [
+   "acc5",
+   "acc2"
+  ],
+  "RE-ACC-005": [
+   "acc7",
+   "her5"
+  ],
+  "RE-ACC-006": [
+   "acc2",
+   "acc1"
+  ],
+  "RE-ACC-007": [
+   "acc5",
+   "lug2"
+  ],
+  "RE-ACC-008": [
+   "acc1",
+   "acc2"
+  ],
+  "RE-ACC-009": [
+   "acc4",
+   "acc5"
+  ],
+  "RE-ACC-010": [
+   "lug3",
+   "acc7"
+  ],
+  "RE-TEE-001": [
+   "tee4",
+   "tee3"
+  ],
+  "RE-TEE-002": [
+   "tee4",
+   "her1"
+  ],
+  "RE-TEE-003": [
+   "tee3",
+   "tee4"
+  ],
+  "RE-TEE-004": [
+   "tee3",
+   "her4"
+  ],
+  "RE-TEE-005": [
+   "tee4",
+   "tee3"
+  ],
+  "RE-TEE-006": [
+   "tee3",
+   "cap4"
+  ],
+  "RE-TEE-007": [
+   "hoo2",
+   "tee4"
+  ],
+  "RE-HOD-001": [
+   "hoo2",
+   "hoo1"
+  ],
+  "RE-HOD-002": [
+   "hoo4",
+   "cap4"
+  ],
+  "RE-HOD-003": [
+   "hoo1",
+   "hoo2"
+  ],
+  "RE-HOD-004": [
+   "hoo1",
+   "hoo4"
+  ],
+  "RE-CAP-001": [
+   "cap2",
+   "cap1"
+  ],
+  "RE-CAP-002": [
+   "cap3",
+   "cap2"
+  ],
+  "RE-CAP-003": [
+   "cap2",
+   "hoo1"
+  ],
+  "RE-CAP-004": [
+   "cap4",
+   "cap1"
+  ],
+  "RE-MER-001": [
+   "mer6",
+   "mer4"
+  ],
+  "RE-MER-002": [
+   "mer1",
+   "her1"
+  ],
+  "RE-MER-003": [
+   "mer4",
+   "mer3"
+  ],
+  "RE-MER-004": [
+   "her1",
+   "her4"
+  ],
+  "RE-MER-005": [
+   "acc7",
+   "her7"
+  ]
+ },
+ "site": {
+  "hero": "her1",
+  "story": "her4",
+  "monsoon": "lug3",
+  "assistant": "her5",
+  "tiles": {
+   "Riding Jackets": "jac2",
+   "Riding Pants": "pan1",
+   "Helmets": "hel3",
+   "Gloves": "glo1",
+   "Boots": "boo1",
+   "Protection": "pro2",
+   "Luggage": "lug2",
+   "Bike Accessories": "acc4",
+   "Tees": "tee4",
+   "Hoodies": "hoo2",
+   "Caps": "cap2",
+   "Merchandise": "mer1"
+  }
+ }
+}
