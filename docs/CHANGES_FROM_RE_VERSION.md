@@ -8,8 +8,8 @@ This repo is the **neutral-brand variant** of the Royal Enfield demo. It's the s
 
 The first commit in this repo ("Baseline") is an exact copy of the RE version. To see every changed line:
 ```bash
-git diff <baseline-commit> HEAD --stat
-git diff <baseline-commit> HEAD -- web/app/globals.css
+git diff f50c775 HEAD --stat
+git diff f50c775 HEAD -- web/app/globals.css
 ```
 
 ---
