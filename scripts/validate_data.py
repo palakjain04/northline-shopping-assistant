@@ -63,8 +63,11 @@ def main() -> int:
     if len(bike_ids) != len(bikes):
         err("bikes.json: duplicate bike ids")
 
-    if not 60 <= len(products) <= 80:
-        err(f"products.json: {len(products)} products, expected 60-80")
+    if not 400 <= len(products) <= 600:
+        err(f"products.json: {len(products)} products, expected 400-600")
+    names = [p.get("name") for p in products]
+    if len(names) != len(set(names)):
+        err("products.json: duplicate product names")
 
     seen: set[str] = set()
     for p in products:

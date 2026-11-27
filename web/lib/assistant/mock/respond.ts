@@ -286,7 +286,7 @@ class Responder {
     // one clarifying question, only if it changes results materially
     const cl = category ? CLARIFY[category] : undefined;
     const vague = !args.season && !args.rider_type && !args.price_max && !args.size && !s.gender && !args.waterproof;
-    if (cl && vague && !refine && res.total > 6 && this.req.context.lastQuestion !== `clarify:${category}`) {
+    if (cl && vague && !refine && !res.relaxed.length && res.total > 6 && this.req.context.lastQuestion !== `clarify:${category}`) {
       this.say(this.H(cl.q, cl.qh));
       this.lastQuestion = `clarify:${category}`;
       return this.chips(...cl.options);

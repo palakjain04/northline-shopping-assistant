@@ -32,6 +32,8 @@ const PRICE_BANDS: { key: string; label: string; min?: number; max?: number }[] 
   { key: "15000-", label: `Above ${formatINRShort(15000)}`, min: 15000 },
 ];
 
+const PAGE_SIZE = 48;
+
 const list = (v: string | null) => (v ? v.split(",").filter(Boolean) : []);
 
 function readFilter(sp: URLSearchParams): { f: ProductFilter; sort: SortKey; band: string | null } {
@@ -66,6 +68,10 @@ export function ShopView({ mode = "shop" }: { mode?: "shop" | "search" }) {
   const { f, sort, band } = useMemo(() => readFilter(new URLSearchParams(sp.toString())), [sp]);
 
   const results = useMemo(() => sortProducts(filterProducts(f), sort), [f, sort]);
+  // Show PAGE_SIZE cards at a time; any filter or sort change starts again from the first page
+  const filterKey = sp.toString();
+  const [page, setPage] = useState({ key: filterKey, n: PAGE_SIZE });
+  const visible = page.key === filterKey ? page.n : PAGE_SIZE;
   // Facet counts: everything filtered except the facet itself
   const fc = useMemo(
     () => ({
@@ -180,13 +186,23 @@ export function ShopView({ mode = "shop" }: { mode?: "shop" | "search" }) {
         {showFilters && <aside className="hidden w-[300px] shrink-0 lg:block" aria-label="Filters">{panel}</aside>}
         <div className="min-w-0 flex-1">
           {results.length ? (
-            <ul className={cn("grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3", !showFilters && "xl:grid-cols-4")}>
-              {results.map((p, i) => (
-                <li key={p.id}>
-                  <ProductCard p={p} priority={i < 3} />
-                </li>
-              ))}
-            </ul>
+            <>
+              <ul className={cn("grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3", !showFilters && "xl:grid-cols-4")}>
+                {results.slice(0, visible).map((p, i) => (
+                  <li key={p.id}>
+                    <ProductCard p={p} priority={i < 3} />
+                  </li>
+                ))}
+              </ul>
+              {results.length > visible && (
+                <div className="mt-12 flex flex-col items-center gap-3">
+                  <p className="font-condensed text-[17px] text-mute">Showing {visible} of {results.length}</p>
+                  <button type="button" onClick={() => setPage({ key: filterKey, n: visible + PAGE_SIZE })} className="btn-pill-outline">
+                    Show more
+                  </button>
+                </div>
+              )}
+            </>
           ) : (
             <div className="border border-line px-6 py-14 text-center">
               <p className="t-section">Nothing matches those filters</p>

@@ -70,7 +70,7 @@ PRODUCTS: list[dict] = []
 
 def p(name, category, sub, gender, price, mrp, sizes, colors, material, season, rider,
       tags, features, desc, *, bikes=None, cert=None, waterproof=False, low=None, out=None,
-      new=False):
+      new=False, pool=None):
     prefix = CATEGORY_PREFIX[category]
     _counters[prefix] = _counters.get(prefix, 0) + 1
     pid = f"RE-{prefix}-{_counters[prefix]:03d}"
@@ -105,7 +105,9 @@ def p(name, category, sub, gender, price, mrp, sizes, colors, material, season, 
         "isNew": new,
         "tags": tags,
         "features": features,
-        "images": [photo_url(k) for k in PHOTOS["products"][pid]],
+        # hand-picked photos for the original 75; pool-based for generated items (see assign_pool_photos)
+        "images": [photo_url(k) for k in PHOTOS["products"][pid]] if pid in PHOTOS["products"] else [],
+        "_pool": pool,
         "description": desc,
     })
 
@@ -484,6 +486,30 @@ p("1:12 Scale Heritage Bike Model", "Merchandise", "Models", "unisex", 3490, 349
   "A detailed die-cast model for the shelf.", low={"One Size": 2})
 
 
+# ---------------- 425 generated products (scripts/catalog_extended.py) ----------------
+from catalog_extended import generate as generate_extended  # noqa: E402
+
+generate_extended(p, BIKES, {x["name"] for x in PRODUCTS})
+
+
+def assign_pool_photos() -> None:
+    """Generated products get two different photos from their pool (rotating, so photos spread evenly)."""
+    counters: dict[str, int] = {}
+    for prod in PRODUCTS:
+        pool = prod.pop("_pool", None)
+        if prod["images"]:
+            continue
+        key = pool if pool in PHOTOS["pools"] else prod["category"]
+        keys = PHOTOS["pools"][key]
+        c = counters.get(key, 0)
+        counters[key] = c + 1
+        a = keys[c % len(keys)]
+        b = keys[(c + 1 + len(keys) // 2) % len(keys)]
+        if b == a:
+            b = keys[(c + 1) % len(keys)]
+        prod["images"] = [photo_url(a), photo_url(b)]
+
+
 OFFERS = [
     {"id": "OFF-01", "code": "RIDEON300", "title": "₹300 off orders above ₹3,000",
      "type": "flat", "value": 300, "minOrder": 3000, "appliesTo": "all", "validTill": "2026-12-31"},
@@ -555,6 +581,7 @@ def main() -> None:
     def dump(name, obj):
         (DATA / name).write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
+    assign_pool_photos()
     dump("products.json", PRODUCTS)
     dump("bikes.json", [{"id": i, "name": n, "family": f} for i, n, f in BIKES])
     dump("offers.json", OFFERS)

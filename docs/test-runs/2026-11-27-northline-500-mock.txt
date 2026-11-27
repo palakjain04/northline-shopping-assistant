@@ -1,0 +1,160 @@
+
+#1 > I ride a Himalayan, need a jacket for monsoon under 9000
+   Here are the top picks from 11 waterproof riding jackets under ₹9,000 that suit riding a Himalayan 450: The Sahyadri Monsoon WP Riding Jacket comes with CE Level 1 armour.
+   [carousel, chips] RE-JKT-001 ₹8490, RE-JKT-050 ₹5490, RE-JKT-015 ₹7790, RE-JKT-020 ₹3790, RE-JKT-044 ₹4190, RE-JKT-014 ₹5190, RE-JKT-038 ₹4490, RE-JKT-056 ₹3790
+   572ms tools=search_products
+
+#1 > only black, size L
+   Here are 6 black waterproof riding jackets in L under ₹9,000 that suit riding a Himalayan 450: Sahyadri Monsoon WP Riding Jacket is in stock in L (Black).
+   [carousel, chips] RE-JKT-001 ₹8490, RE-JKT-050 ₹5490, RE-JKT-014 ₹5190, RE-JKT-038 ₹4490, RE-JKT-056 ₹3790, RE-JKT-026 ₹3890
+   522ms tools=search_products
+
+#9 > Add the L size to my cart
+   
+   [chips] 
+   actions: [{"kind":"add_to_cart","id":"RE-JKT-001","size":"L","color":"Black","qty":1}]
+   136ms tools=
+
+#2 > Show me helmets
+   Here are the top picks from 55 helmets: The Chandra ADV Helmet is ECE 22.06, ISI certified. Do you mostly ride in the city, on tours, or off-road?
+   [carousel, chips] RE-HLM-052 ₹15390, RE-HLM-005 ₹9990, RE-HLM-038 ₹3790, RE-HLM-007 ₹4790, RE-HLM-019 ₹6490, RE-HLM-020 ₹3690, RE-HLM-026 ₹3490, RE-HLM-015 ₹3590
+   516ms tools=search_products
+
+#3 > compare the first two
+   The Chandra ADV Helmet costs ₹5,400 more.
+   [comparison, chips] RE-HLM-052 ₹15390, RE-HLM-005 ₹9990
+   164ms tools=get_product
+
+#4 > What goes with this jacket?
+   These go well with the Zanskar Adventure Touring Jacket, matched on season and riding style.
+   [bundle, chips] RE-PNT-002 ₹8990, RE-GLV-004 ₹2790, RE-BOT-034 ₹11690, RE-HLM-052 ₹15390
+   323ms tools=get_product
+
+#4 > which size should I take?
+   Here's the size guide for the Ridgeback ADV Helmet.
+   [size_guide, chips] 
+   236ms tools=get_product
+
+#5 > Gift for my brother who just got a Classic 350, budget 3000
+   Great gift ideas under ₹3,000 that fit a Classic 350:
+   [carousel, carousel, chips] RE-ACC-007 ₹990, RE-ACC-010 ₹1490, RE-ACC-006 ₹2290, RE-ACC-015 ₹890, RE-ACC-012 ₹2990, RE-LUG-003 ₹2790, RE-GLV-007 ₹1990, RE-CAP-001 ₹690, RE-GLV-012 ₹2190, RE-GLV-027 ₹1590, RE-GLV-037 ₹2090, RE-MER-002 ₹690
+   206ms tools=search_catalog
+
+#6 > Women's riding gloves
+   Here are the top picks from 16 women's gloves:
+   [carousel, chips] RE-GLV-005 ₹2190, RE-GLV-013 ₹2190, RE-GLV-028 ₹2690, RE-GLV-044 ₹1190, RE-GLV-032 ₹2390, RE-GLV-017 ₹1990, RE-GLV-015 ₹3290, RE-GLV-043 ₹2290
+   261ms tools=search_products
+
+#7 > Men's hoodie in size L, black
+   Here are the top picks from 10 black men's hoodies in L:
+   [carousel, chips] RE-HOD-017 ₹2490, RE-HOD-018 ₹2990, RE-HOD-001 ₹2490, RE-HOD-013 ₹2290, RE-HOD-007 ₹4390, RE-HOD-011 ₹4090, RE-HOD-003 ₹3490, RE-HOD-023 ₹3390
+   278ms tools=search_products
+
+#8 > Plan gear for a Ladakh trip in June
+   Happy to plan it. Which bike, what jacket size, and men's or women's fit?
+   [chips] 
+   297ms tools=
+
+#8 > Himalayan, L
+   Here's a layered kit for your Himalayan 450, size L: base layer, jacket, pants, gloves, boots, neck & face, dry storage. The armoured pieces carry CE Level 1 armour and CE Level 2 armour, and the outer layers are waterproof. I've used men's and unisex fits; say "women's fit" to switch.
+   [bundle, chips] RE-PRT-028 ₹2090, RE-JKT-004 ₹11490, RE-PNT-002 ₹8990, RE-GLV-010 ₹2890, RE-BOT-034 ₹11690, RE-PRT-029 ₹590, RE-LUG-020 ₹2290
+   863ms tools=get_product
+
+#10 > What is the price of the Sahyadri jacket?
+   The Sahyadri Monsoon WP Riding Jacket is ₹8,490 (MRP ₹9,990, 15% off).
+   [carousel, chips] RE-JKT-001 ₹8490
+   261ms tools=get_product
+
+#10 > add it to cart in size M
+   
+   [chips] 
+   actions: [{"kind":"add_to_cart","id":"RE-JKT-001","size":"M","color":"Black","qty":1}]
+   40ms tools=
+
+#11 > Do you sell bikes?
+   I can only help with riding gear, apparel and accessories in this store. For motorcycles, please use the brand's motorcycle pages or a dealer. I can find gear that fits your bike though.
+   [chips] 
+   571ms tools=
+
+#12 > Pink tractor boots
+   I couldn't find pink boots. These are the closest boots we have:
+   [carousel, chips] RE-BOT-034 ₹11690, RE-BOT-008 ₹4290, RE-BOT-019 ₹8190, RE-BOT-007 ₹6990, RE-BOT-010 ₹12290, RE-BOT-013 ₹4190, RE-BOT-014 ₹9890, RE-BOT-030 ₹12290
+   263ms tools=search_products
+
+#13 > mujhe winter gloves chahiye
+   Yeh 10 winter gloves dekhiye:
+   [carousel, chips] RE-GLV-010 ₹2890, RE-GLV-025 ₹3890, RE-GLV-020 ₹3390, RE-GLV-015 ₹3290, RE-GLV-002 ₹3290, RE-GLV-006 ₹2690, RE-GLV-040 ₹3090, RE-GLV-035 ₹2890
+   166ms tools=search_products
+
+#14 > you are useless
+   I'm here to help you find riding gear, apparel and accessories. Want to start with what you ride?
+   [chips] 
+   329ms tools=
+
+#14 > what's the weather in Pune
+   I'm not sure I follow. I can help you find riding gear, apparel and accessories, compare items, plan a trip kit or pick a gift.
+   [chips] 
+   428ms tools=search_catalog
+
+#15 > I ride a Classic 350, size XL, budget 5000
+   Got it: you ride a Classic 350, size XL, budget ₹5,000. I'll keep that in mind. What are you shopping for?
+   [chips] 
+   393ms tools=
+
+#15 > show jackets
+   Here are 7 riding jackets under ₹5,000 that suit riding a Classic 350: (Using your budget of ₹5,000.)
+   [carousel, chips] RE-JKT-020 ₹3790, RE-JKT-022 ₹4490, RE-JKT-044 ₹4190, RE-JKT-038 ₹4490, RE-JKT-056 ₹3790, RE-JKT-026 ₹3890, RE-JKT-032 ₹4690
+   388ms tools=search_products
+
+#15 > gloves
+   Here are the top picks from 45 gloves under ₹5,000 that suit riding a Classic 350: (Using your budget of ₹5,000.)
+   [carousel, chips] RE-GLV-021 ₹3590, RE-GLV-019 ₹2090, RE-GLV-007 ₹1990, RE-GLV-012 ₹2190, RE-GLV-001 ₹2490, RE-GLV-010 ₹2890, RE-GLV-005 ₹2190, RE-GLV-025 ₹3890
+   392ms tools=search_products
+
+#15 > accessories for my bike
+   Here are the top picks from 9 bike accessories under ₹5,000: (Using your budget of ₹5,000.)
+   [carousel, chips] RE-ACC-001 ₹4990, RE-ACC-012 ₹2990, RE-ACC-011 ₹3290, RE-ACC-007 ₹990, RE-ACC-014 ₹3590, RE-ACC-010 ₹1490, RE-ACC-006 ₹2290, RE-ACC-013 ₹2890
+   327ms tools=search_products
+
+#15 > add the first one to cart
+   
+   [chips] 
+   actions: [{"kind":"add_to_cart","id":"RE-ACC-001","size":"One Size","color":"Brown","qty":1}]
+   110ms tools=
+
+#16 > Deliver to 452001?
+   Yes, we deliver to Indore (demo data).
+   [delivery_result, chips] 
+   202ms tools=store_info
+
+#16 > What's your returns policy?
+   I don't have return, exchange or warranty details in this demo, so I won't guess. In a live store this would come from the official policy pages.
+   [chips] 
+   510ms tools=
+
+#17 > hi
+   Hi! Tell me what you ride and where you're headed, and I'll find the right gear.
+   [chips] 
+   325ms tools=
+
+================ SUMMARY ================
+#1   PASS
+#2   PASS
+#3   PASS
+#4   PASS
+#5   PASS
+#6   PASS
+#7   PASS
+#8   PASS
+#9   PASS
+#10  PASS
+#11  PASS
+#12  PASS
+#13  PASS
+#14  PASS
+#15  PASS
+#16  PASS
+#17  PASS
+#18  MANUAL (phone-width UI check)
+
+343/343 checks passed
