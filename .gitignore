@@ -10,3 +10,6 @@ __pycache__/
 .DS_Store
 desktop.ini
 CLAUDE
+# Not published: design-reference screenshots and the earlier client's build PDFs (kept locally)
+reference/
+docs/gcp-reference/
