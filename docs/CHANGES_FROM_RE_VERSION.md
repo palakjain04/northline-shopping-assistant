@@ -9,8 +9,8 @@ This repo is the **neutral-brand variant** of the Royal Enfield demo. It's the s
 
 The first commit in this repo ("Baseline") is an exact copy of the RE version. To see every changed line:
 ```bash
-git diff f50c775 HEAD --stat
-git diff f50c775 HEAD -- web/app/globals.css
+git diff 7fb82b5 HEAD --stat
+git diff 7fb82b5 HEAD -- web/app/globals.css
 ```
 
 ---
@@ -86,6 +86,7 @@ Catalog mix: 60 jackets, 40 pants, 55 helmets, 45 gloves, 35 boots, 35 protectio
 | `CLAUDE.md` | Same as the RE version's committed file, plus a note describing this variant. (The rewritten `CLAUDE.md` in the RE folder, which described a different stack, was **not** used here; see section 4.) |
 | `DESIGN_NOTES.md`, `data/DATA.md`, `docs/RUN_LOCALLY.md` | Short notes about the new name, colours and photos. |
 | `docs/CHANGES_FROM_RE_VERSION.md` | This file. |
+| `.gitignore` | `reference/` (website screenshots) and `docs/gcp-reference/` (earlier client's PDFs) are not published in this repo. They exist only on the build machine; copy them from the RE repo if you need them. |
 
 ### Unchanged
 Everything else is identical to the RE version, including:
